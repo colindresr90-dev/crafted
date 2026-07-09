@@ -55,7 +55,7 @@ function Proceso() {
                   <p className="text-lg text-muted-foreground leading-relaxed max-w-md">{s.d}</p>
                 </div>
                 <div className={`lg:col-span-5 ${alt ? "lg:order-2 lg:col-start-7" : "lg:col-start-9"}`}>
-                  <ImagePlaceholder ratio={i % 3 === 0 ? "aspect-[4/5]" : "aspect-[4/3]"} label={`${s.t} · imagen pendiente`} />
+                  <ImagePlaceholder ratio={i % 3 === 0 ? "aspect-[4/5]" : "aspect-[4/3]"} src={procesoImgs[i]} alt={s.t} />
                 </div>
               </div>
             </section>
