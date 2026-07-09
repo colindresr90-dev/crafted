@@ -71,29 +71,6 @@ function Nosotros() {
           <p className="italic text-accent">Creemos que la arquitectura debe emocionar incluso antes de construirse.</p>
         </div>
       </Section>
-
-      <Section className="py-32 md:py-40 border-t border-hairline">
-        <div className="mb-16 grid gap-8 lg:grid-cols-12 items-end">
-          <p className="eyebrow lg:col-span-3">Equipo</p>
-          <h2 className="lg:col-span-9 font-display text-4xl md:text-6xl">Las personas detrás del estudio.</h2>
-        </div>
-
-        <div className="grid gap-16 md:grid-cols-2">
-          {[
-            { n: "Javier Argueta", r: "Founder & Head Architect", d: "Especialista en arquitectura residencial y dirección creativa. Su visión consiste en desarrollar proyectos que respondan a la evolución natural de las personas y sus familias." },
-            { n: "Próximamente", r: "Interior Design Lead", d: "Espacio reservado para la incorporación de nuevos integrantes del estudio." },
-          ].map((m) => (
-            <article key={m.n}>
-              <ImagePlaceholder ratio="aspect-[4/5]" label={`Retrato — ${m.n}`} />
-              <div className="mt-6">
-                <p className="eyebrow text-accent mb-3">{m.r}</p>
-                <h3 className="font-display text-3xl mb-4">{m.n}</h3>
-                <p className="text-muted-foreground leading-relaxed max-w-md">{m.d}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </Section>
     </>
   );
 }

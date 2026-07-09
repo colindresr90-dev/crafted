@@ -12,6 +12,13 @@ import proj8 from "@/assets/projects/proj8.jpg.asset.json";
 import proj10 from "@/assets/projects/proj10.jpg.asset.json";
 import proj11 from "@/assets/projects/proj11.jpg.asset.json";
 import proj12 from "@/assets/projects/proj12.jpg.asset.json";
+import tJavier from "@/assets/team/JAVIER_ARGUETA.png.asset.json";
+import tFanny from "@/assets/team/FANNY_DEL_CID.png.asset.json";
+import tValeria from "@/assets/team/VALERIA_GUERRERO.png.asset.json";
+import tKarla from "@/assets/team/KARLA_CIERRA.png.asset.json";
+import tNatalia from "@/assets/team/NATALIA_ESCOBAR.png.asset.json";
+import tYeison from "@/assets/team/YEISON_MEJIA.png.asset.json";
+import tRodrigo from "@/assets/team/RODRIGO_ARGUETA.png.asset.json";
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -48,13 +55,13 @@ const carouselProjects = [
 ];
 
 const team = [
-  { title: "Arq.", name: "Javier Argueta", role: "Director" },
-  { title: "Arq.", name: "Fanny Del Cid", role: "Arquitectura" },
-  { title: "Arq.", name: "Valeria Guerrero", role: "Interiorismo" },
-  { title: "Arq.", name: "Karla Cierra", role: "Visualización" },
-  { title: "Arq.", name: "Natalia Escobar", role: "Diseño" },
-  { title: "Arq.", name: "Yeison Mejía", role: "Desarrollo Técnico" },
-  { title: "Lic.", name: "Rodrigo Argueta", role: "Operaciones" },
+  { title: "Arq.", name: "Javier Argueta", role: "Director", img: tJavier.url },
+  { title: "Arq.", name: "Fanny Del Cid", role: "Arquitectura", img: tFanny.url },
+  { title: "Arq.", name: "Valeria Guerrero", role: "Interiorismo", img: tValeria.url },
+  { title: "Arq.", name: "Karla Cierra", role: "Visualización", img: tKarla.url },
+  { title: "Arq.", name: "Natalia Escobar", role: "Diseño", img: tNatalia.url },
+  { title: "Arq.", name: "Yeison Mejía", role: "Desarrollo Técnico", img: tYeison.url },
+  { title: "Lic.", name: "Rodrigo Argueta", role: "Operaciones", img: tRodrigo.url },
 ];
 
 const timeline = [
@@ -96,7 +103,8 @@ function Home() {
             aria-hidden={i !== slide}
           >
             <img src={s.img} alt="" className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/10 to-ink/70" />
+            <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/50 to-ink/95" />
+            <div className="absolute inset-0 bg-gradient-to-r from-ink/60 via-transparent to-transparent" />
           </div>
         ))}
 
@@ -412,7 +420,8 @@ function Home() {
             <article key={m.name} className={`border-t border-hairline pt-6 ${i === 0 ? "lg:col-span-2" : ""}`}>
               <ImagePlaceholder
                 ratio={i === 0 ? "aspect-[4/5]" : "aspect-[3/4]"}
-                label={`Retrato · ${m.name}`}
+                src={m.img}
+                alt={`Retrato · ${m.name}`}
               />
               <p className="eyebrow text-accent mt-6">{m.title}</p>
               <h3 className="font-display text-2xl md:text-3xl mt-1">{m.name}</h3>
