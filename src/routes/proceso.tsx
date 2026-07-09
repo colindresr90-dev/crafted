@@ -1,5 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ImagePlaceholder, PageHero, Section } from "@/components/primitives";
+import p1 from "@/assets/projects/proj1.png.asset.json";
+import p2 from "@/assets/projects/proj2.png.asset.json";
+import p3 from "@/assets/projects/proj3.png.asset.json";
+import p5 from "@/assets/projects/proj5.png.asset.json";
+import p10 from "@/assets/projects/proj10.jpg.asset.json";
+import p11 from "@/assets/projects/proj11.jpg.asset.json";
+const procesoImgs = [p2.url, p3.url, p10.url, p1.url, p5.url, p11.url];
 
 export const Route = createFileRoute("/proceso")({
   component: Proceso,
