@@ -55,13 +55,13 @@ const carouselProjects = [
 ];
 
 const team = [
-  { title: "Arq.", name: "Javier Argueta", role: "Director" },
-  { title: "Arq.", name: "Fanny Del Cid", role: "Arquitectura" },
-  { title: "Arq.", name: "Valeria Guerrero", role: "Interiorismo" },
-  { title: "Arq.", name: "Karla Cierra", role: "Visualización" },
-  { title: "Arq.", name: "Natalia Escobar", role: "Diseño" },
-  { title: "Arq.", name: "Yeison Mejía", role: "Desarrollo Técnico" },
-  { title: "Lic.", name: "Rodrigo Argueta", role: "Operaciones" },
+  { title: "Arq.", name: "Javier Argueta", role: "Director", img: tJavier.url },
+  { title: "Arq.", name: "Fanny Del Cid", role: "Arquitectura", img: tFanny.url },
+  { title: "Arq.", name: "Valeria Guerrero", role: "Interiorismo", img: tValeria.url },
+  { title: "Arq.", name: "Karla Cierra", role: "Visualización", img: tKarla.url },
+  { title: "Arq.", name: "Natalia Escobar", role: "Diseño", img: tNatalia.url },
+  { title: "Arq.", name: "Yeison Mejía", role: "Desarrollo Técnico", img: tYeison.url },
+  { title: "Lic.", name: "Rodrigo Argueta", role: "Operaciones", img: tRodrigo.url },
 ];
 
 const timeline = [
