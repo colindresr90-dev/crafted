@@ -27,35 +27,37 @@ export function Nav() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-background/85 backdrop-blur-md border-b border-hairline"
+          ? "bg-background/90 backdrop-blur-md border-b border-hairline"
           : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-5 md:px-12 md:py-6">
-        <Link to="/" aria-label="A UNO 7 Studio — Inicio" className="flex items-center gap-3">
+      <nav className="mx-auto flex h-[68px] md:h-[76px] max-w-[1600px] items-center justify-between px-6 md:px-12">
+        <Link to="/" aria-label="A UNO 7 Studio — Inicio" className="flex items-center shrink-0">
           <span
-            className="inline-block h-6 w-auto"
+            className="inline-block"
             style={{
               WebkitMaskImage: `url(${logo.url})`,
               maskImage: `url(${logo.url})`,
               WebkitMaskRepeat: "no-repeat",
               maskRepeat: "no-repeat",
               WebkitMaskSize: "contain",
+              WebkitMaskPosition: "left center",
               maskSize: "contain",
+              maskPosition: "left center",
               backgroundColor: "var(--foreground)",
-              width: "96px",
-              height: "28px",
+              width: "144px",
+              height: "42px",
             }}
           />
         </Link>
 
-        <ul className="hidden lg:flex items-center gap-10">
+        <ul className="hidden lg:flex items-center gap-9">
           {links.map((l) => (
             <li key={l.to}>
               <Link
                 to={l.to}
-                className="text-[11px] uppercase tracking-[0.24em] text-foreground/75 hover:text-foreground transition-colors relative py-1"
-                activeProps={{ className: "text-foreground" }}
+                className="nav-link text-[11px] uppercase tracking-[0.24em] text-foreground/60 hover:text-foreground transition-colors"
+                activeProps={{ className: "nav-link is-active text-[11px] uppercase tracking-[0.24em]" }}
                 activeOptions={{ exact: l.to === "/" }}
               >
                 {l.label}
@@ -89,6 +91,8 @@ export function Nav() {
                 <Link
                   to={l.to}
                   className="text-lg font-display"
+                  activeProps={{ className: "text-lg font-display text-accent" }}
+                  activeOptions={{ exact: l.to === "/" }}
                   onClick={() => setOpen(false)}
                 >
                   {l.label}

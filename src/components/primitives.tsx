@@ -4,15 +4,26 @@ export function ImagePlaceholder({
   className = "",
   label = "Fotografía · pendiente",
   ratio = "aspect-[4/5]",
+  src,
+  alt,
 }: {
   className?: string;
   label?: string;
   ratio?: string;
+  src?: string;
+  alt?: string;
 }) {
+  if (src) {
+    return (
+      <figure className={`figure-frame ${ratio} ${className}`}>
+        <img src={src} alt={alt ?? label} loading="lazy" />
+      </figure>
+    );
+  }
   return (
     <div className={`image-placeholder ${ratio} ${className}`} role="img" aria-label={label}>
-      <div className="absolute inset-0 grid place-items-center">
-        <span className="eyebrow text-muted-foreground/70">{label}</span>
+      <div className="absolute inset-0 grid place-items-center px-6 text-center">
+        <span className="eyebrow text-white/50">{label}</span>
       </div>
     </div>
   );
@@ -52,7 +63,7 @@ export function PageHero({
     <section className="pt-40 md:pt-52 pb-20 md:pb-32">
       <div className="mx-auto max-w-[1600px] px-6 md:px-12">
         {eyebrow && <p className="eyebrow mb-8">{eyebrow}</p>}
-        <h1 className="font-display text-[13vw] md:text-[9vw] lg:text-[7.5vw] leading-[0.95] tracking-[-0.02em] max-w-[12ch]">
+        <h1 className="font-display text-[13vw] md:text-[9vw] lg:text-[7.5vw] leading-[0.95] tracking-[-0.02em] max-w-[14ch]">
           {title}
         </h1>
         {intro && (
