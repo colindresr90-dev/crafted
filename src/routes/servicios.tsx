@@ -1,5 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ImagePlaceholder, PageHero, Section } from "@/components/primitives";
+import svcEssentials from "@/assets/services/svc-essentials.jpg.asset.json";
+import svcLiving from "@/assets/services/svc-living.jpg.asset.json";
+import svcCrafted from "@/assets/services/svc-crafted.jpg.asset.json";
+import svcArchviz from "@/assets/services/svc-archviz.jpg.asset.json";
+import svcSignature from "@/assets/services/svc-signature.jpg.asset.json";
 
 export const Route = createFileRoute("/servicios")({
   component: Servicios,
@@ -22,6 +27,7 @@ const services = [
     name: "Essentials",
     lede: "Transformamos espacios existentes mediante diseño interior personalizado. Ideal para quienes desean renovar su hogar sin comenzar desde cero.",
     items: ["Moodboard", "Style Board", "Layout", "Diseño de mobiliario", "Selección de materiales", "Planos técnicos", "Listado de compras", "Fichas técnicas"],
+    img: svcEssentials.url,
   },
   {
     id: "living",
@@ -29,6 +35,7 @@ const services = [
     name: "Living",
     lede: "Diseñamos viviendas completamente nuevas desde la conceptualización hasta la documentación técnica.",
     items: ["Conceptualización", "Diseño arquitectónico", "Visualización 3D", "Modelado BIM", "Planos arquitectónicos", "Documentación técnica"],
+    img: svcLiving.url,
   },
   {
     id: "crafted-dream",
@@ -36,6 +43,7 @@ const services = [
     name: "Crafted Dream",
     lede: "Arquitectura + interiorismo completamente integrados. Una sola visión. Un solo equipo. Un solo lenguaje de diseño.",
     items: ["Dirección creativa integral", "Arquitectura completa", "Interiorismo completo", "Visualización premium", "Acompañamiento en obra", "Curaduría de materiales y mobiliario"],
+    img: svcCrafted.url,
   },
   {
     id: "archviz",
@@ -43,6 +51,7 @@ const services = [
     name: "Archviz",
     lede: "Comunicación visual de proyectos con estándares fotorrealistas para presentación, preventa y difusión.",
     items: ["Renders", "Recorridos virtuales", "Animaciones", "Presentaciones comerciales", "Preventa inmobiliaria"],
+    img: svcArchviz.url,
   },
   {
     id: "signature-adds",
@@ -50,6 +59,7 @@ const services = [
     name: "Signature Adds",
     lede: "Servicios complementarios que elevan la experiencia y prolongan la vida útil de cada proyecto.",
     items: ["Design Consulting", "Personal Shopper", "Branding Espacial", "Post Styling", "Diseño de mobiliario"],
+    img: svcSignature.url,
   },
 ];
 
@@ -67,7 +77,7 @@ function Servicios() {
           <article key={s.id} id={s.id} className="border-t border-hairline py-24 md:py-32">
             <div className="grid gap-12 lg:gap-16 lg:grid-cols-12 items-start">
               <div className={`lg:col-span-5 ${i % 2 ? "lg:order-2 lg:col-start-8" : ""}`}>
-                <ImagePlaceholder ratio="aspect-[4/5]" label={`${s.name} · fotografía pendiente`} />
+                <ImagePlaceholder ratio="aspect-[4/5]" src={s.img} alt={`${s.name} — ${s.tag}`} label={`${s.name} · fotografía pendiente`} />
               </div>
               <div className={`lg:col-span-6 ${i % 2 ? "lg:order-1 lg:col-start-1 lg:row-start-1" : "lg:col-start-7"}`}>
                 <div className="flex items-baseline justify-between mb-8">
