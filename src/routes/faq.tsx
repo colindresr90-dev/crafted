@@ -2,6 +2,17 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageHero, Section } from "@/components/primitives";
 
+const faqs = [
+  { q: "¿En qué tipo de proyectos se especializa A UNO 7?", a: "Arquitectura residencial, interiorismo y visualización arquitectónica. Trabajamos remodelaciones, viviendas nuevas y proyectos integrales bajo un mismo lenguaje de diseño." },
+  { q: "¿Cuánto tiempo toma un proyecto?", a: "Depende del alcance. Un interiorismo Essentials puede tomar entre 6 y 12 semanas de diseño; un Living completo, entre 3 y 6 meses de diseño más el tiempo de ejecución. Definimos cronograma en la etapa de Onboarding." },
+  { q: "¿Trabajan en obra o solo entregan planos?", a: "Ambas modalidades. En Crafted Dream acompañamos la ejecución con aliados estratégicos. En Living entregamos documentación técnica lista para construir con tu equipo." },
+  { q: "¿Cómo funcionan los honorarios?", a: "Cotizamos por proyecto en función del alcance, el área y el nivel de acompañamiento. Compartimos una propuesta clara después de la conversación de Onboarding." },
+  { q: "¿Es necesario tener el terreno o el inmueble antes de contactarlos?", a: "No siempre. Podemos acompañarte desde la búsqueda del sitio si lo requieres, especialmente en Crafted Dream." },
+  { q: "¿Los renders son fotorrealistas?", a: "Sí. Trabajamos con estándares de visualización arquitectónica premium para reducir la incertidumbre antes de construir." },
+  { q: "¿Atienden proyectos fuera de la ciudad o del país?", a: "Sí. El proceso está diseñado para operar de forma remota en etapas de diseño y coordinar visitas puntuales cuando es necesario." },
+  { q: "¿Puedo contratar solo interiorismo aunque la casa ya esté construida?", a: "Sí. Ese es exactamente el escenario del servicio Essentials." },
+];
+
 export const Route = createFileRoute("/faq")({
   component: Faq,
   head: () => ({
@@ -27,17 +38,6 @@ export const Route = createFileRoute("/faq")({
     }],
   }),
 });
-
-const faqs = [
-  { q: "¿En qué tipo de proyectos se especializa A UNO 7?", a: "Arquitectura residencial, interiorismo y visualización arquitectónica. Trabajamos remodelaciones, viviendas nuevas y proyectos integrales bajo un mismo lenguaje de diseño." },
-  { q: "¿Cuánto tiempo toma un proyecto?", a: "Depende del alcance. Un interiorismo Essentials puede tomar entre 6 y 12 semanas de diseño; un Living completo, entre 3 y 6 meses de diseño más el tiempo de ejecución. Definimos cronograma en la etapa de Onboarding." },
-  { q: "¿Trabajan en obra o solo entregan planos?", a: "Ambas modalidades. En Crafted Dream acompañamos la ejecución con aliados estratégicos. En Living entregamos documentación técnica lista para construir con tu equipo." },
-  { q: "¿Cómo funcionan los honorarios?", a: "Cotizamos por proyecto en función del alcance, el área y el nivel de acompañamiento. Compartimos una propuesta clara después de la conversación de Onboarding." },
-  { q: "¿Es necesario tener el terreno o el inmueble antes de contactarlos?", a: "No siempre. Podemos acompañarte desde la búsqueda del sitio si lo requieres, especialmente en Crafted Dream." },
-  { q: "¿Los renders son fotorrealistas?", a: "Sí. Trabajamos con estándares de visualización arquitectónica premium para reducir la incertidumbre antes de construir." },
-  { q: "¿Atienden proyectos fuera de la ciudad o del país?", a: "Sí. El proceso está diseñado para operar de forma remota en etapas de diseño y coordinar visitas puntuales cuando es necesario." },
-  { q: "¿Puedo contratar solo interiorismo aunque la casa ya esté construida?", a: "Sí. Ese es exactamente el escenario del servicio Essentials." },
-];
 
 function Faq() {
   const [open, setOpen] = useState<number | null>(0);
