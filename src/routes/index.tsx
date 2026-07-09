@@ -103,7 +103,8 @@ function Home() {
             aria-hidden={i !== slide}
           >
             <img src={s.img} alt="" className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/10 to-ink/70" />
+            <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/50 to-ink/95" />
+            <div className="absolute inset-0 bg-gradient-to-r from-ink/60 via-transparent to-transparent" />
           </div>
         ))}
 
