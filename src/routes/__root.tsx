@@ -61,18 +61,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "A UNO 7 Studio — Arquitectura e interiorismo que evoluciona contigo" },
+      { title: "A UNO 7 Studio — Creamos espacios que evolucionan contigo" },
       {
         name: "description",
         content:
-          "Estudio de arquitectura e interiorismo. Diseño, estrategia y ejecución para espacios funcionales, atemporales y profundamente personales.",
+          "Arquitectura, interiorismo y visualización. Diseñamos escenarios para la vida, no solo casas.",
       },
       { name: "author", content: "A UNO 7 Studio" },
       { property: "og:site_name", content: "A UNO 7 Studio" },
-      { property: "og:title", content: "A UNO 7 Studio — Arquitectura e interiorismo" },
-      { property: "og:description", content: "Creating spaces. Shaping experiences." },
+      { property: "og:title", content: "A UNO 7 Studio — Creamos espacios que evolucionan contigo" },
+      { property: "og:description", content: "Arquitectura, interiorismo y visualización. Diseñamos escenarios para la vida, no solo casas." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "A UNO 7 Studio — Creamos espacios que evolucionan contigo" },
+      { name: "twitter:description", content: "Arquitectura, interiorismo y visualización. Diseñamos escenarios para la vida, no solo casas." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/8eb7d5a5-f183-4504-be24-894b82f8138d/id-preview-eb943a83--766f9803-43af-481c-b8f0-9f46a11a5625.lovable.app-1783627128589.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/8eb7d5a5-f183-4504-be24-894b82f8138d/id-preview-eb943a83--766f9803-43af-481c-b8f0-9f46a11a5625.lovable.app-1783627128589.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

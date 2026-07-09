@@ -26,8 +26,8 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "A UNO 7 Studio — Creamos espacios que evolucionan contigo" },
       { name: "description", content: "Arquitectura, interiorismo y visualización. Diseñamos escenarios para la vida, no solo casas." },
-      { property: "og:title", content: "A UNO 7 Studio" },
-      { property: "og:description", content: "Creamos espacios que evolucionan contigo." },
+      { property: "og:title", content: "A UNO 7 Studio — Creamos espacios que evolucionan contigo" },
+      { property: "og:description", content: "Arquitectura, interiorismo y visualización. Diseñamos escenarios para la vida, no solo casas." },
       { property: "og:url", content: "/" },
       { property: "og:image", content: proj2.url },
       { name: "twitter:image", content: proj2.url },
