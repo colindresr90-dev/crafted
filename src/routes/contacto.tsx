@@ -43,6 +43,7 @@ function Contacto() {
   return (
     <>
       <PageHero
+        bgImage={contactBg.url}
         eyebrow="Contacto"
         title={<>Cada gran proyecto<br /><em className="not-italic text-accent">comienza con una conversación.</em></>}
         intro="Cuéntanos qué estás imaginando. Nosotros nos encargaremos de convertirlo en un espacio que puedas vivir."
