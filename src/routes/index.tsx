@@ -173,7 +173,7 @@ function Home() {
       </section>
 
       {/* EVOLUCIONAR */}
-      <Section className="py-32 md:py-48">
+      <Section className="pt-24 pb-16 md:pt-32 md:pb-20">
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="eyebrow mb-8">01 — Manifiesto</p>
@@ -190,8 +190,8 @@ function Home() {
       </Section>
 
       {/* FILOSOFIA */}
-      <Section className="py-32 md:py-48">
-        <div className="mb-20 md:mb-28 grid gap-8 lg:grid-cols-12 items-end">
+      <Section className="pt-8 pb-24 md:pt-12 md:pb-32">
+        <div className="mb-14 md:mb-18 grid gap-8 lg:grid-cols-12 items-end">
           <div className="lg:col-span-6">
             <p className="eyebrow mb-8">02 — Filosofía</p>
             <h2 className="font-display text-5xl md:text-7xl">Diseño con propósito.</h2>
