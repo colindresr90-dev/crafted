@@ -71,6 +71,6 @@ function Nosotros() {
           <p className="italic text-accent">Creemos que la arquitectura debe emocionar incluso antes de construirse.</p>
         </div>
       </Section>
-
+    </>
   );
 }
