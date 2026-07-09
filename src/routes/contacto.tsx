@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { PageHero, Section } from "@/components/primitives";
+import contactBg from "@/assets/projects/proj5.png.asset.json";
 
 export const Route = createFileRoute("/contacto")({
   component: Contacto,
