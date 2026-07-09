@@ -77,7 +77,7 @@ function Servicios() {
           <article key={s.id} id={s.id} className="border-t border-hairline py-24 md:py-32">
             <div className="grid gap-12 lg:gap-16 lg:grid-cols-12 items-start">
               <div className={`lg:col-span-5 ${i % 2 ? "lg:order-2 lg:col-start-8" : ""}`}>
-                <ImagePlaceholder ratio="aspect-[4/5]" label={`${s.name} · fotografía pendiente`} />
+                <ImagePlaceholder ratio="aspect-[4/5]" src={s.img} alt={`${s.name} — ${s.tag}`} label={`${s.name} · fotografía pendiente`} />
               </div>
               <div className={`lg:col-span-6 ${i % 2 ? "lg:order-1 lg:col-start-1 lg:row-start-1" : "lg:col-start-7"}`}>
                 <div className="flex items-baseline justify-between mb-8">
