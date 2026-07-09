@@ -10,6 +10,9 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-charcoal: var(--charcoal);
+  --color-smoke: var(--smoke);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
@@ -22,14 +25,17 @@
 }
 
 :root {
-  --background: #f4f1ea;
-  --paper: #ede9df;
-  --foreground: #1a1a1a;
-  --ink: #0e0e0e;
-  --muted: #e6e1d6;
-  --muted-foreground: #6b6459;
+  --background: #f2efe8;
+  --paper: #e6e2d8;
+  --smoke: #d4d1c9;
+  --foreground: #141414;
+  --ink: #0a0a0a;
+  --graphite: #1c1c1e;
+  --charcoal: #2a2a2c;
+  --muted: #dedad0;
+  --muted-foreground: #5a564e;
   --accent: #8a7b66;
-  --hairline: #d9d3c5;
+  --hairline: #cfc9bb;
 }
 
 @layer base {
@@ -59,7 +65,7 @@
     line-height: 1.02;
   }
 
-  ::selection { background: #1a1a1a; color: #f4f1ea; }
+  ::selection { background: #0a0a0a; color: #f2efe8; }
 }
 
 @utility eyebrow {
@@ -88,8 +94,8 @@
 
 .image-placeholder {
   background:
-    linear-gradient(135deg, rgba(0,0,0,0.02), rgba(0,0,0,0.06)),
-    var(--paper);
+    linear-gradient(135deg, rgba(0,0,0,0.04), rgba(0,0,0,0.12)),
+    var(--charcoal);
   position: relative;
   overflow: hidden;
 }
@@ -97,8 +103,51 @@
   content: "";
   position: absolute; inset: 0;
   background-image:
-    linear-gradient(var(--hairline) 1px, transparent 1px),
-    linear-gradient(90deg, var(--hairline) 1px, transparent 1px);
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
   background-size: 48px 48px;
-  opacity: 0.25;
+}
+
+.figure-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--graphite);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.02) inset,
+    0 30px 60px -30px rgba(0,0,0,0.35),
+    0 10px 24px -12px rgba(0,0,0,0.25);
+}
+.figure-frame > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.figure-frame:hover > img {
+  transform: scale(1.03);
+}
+
+/* Active nav indicator */
+.nav-link {
+  position: relative;
+  padding-bottom: 6px;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link:hover::after { width: 100%; left: 0; }
+.nav-link.is-active { color: var(--foreground); }
+.nav-link.is-active::after {
+  width: 100%;
+  left: 0;
+  background: var(--accent);
+  height: 1px;
 }

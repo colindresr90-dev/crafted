@@ -1,5 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ImagePlaceholder, Section } from "@/components/primitives";
+import proj1 from "@/assets/projects/proj1.png.asset.json";
+import proj2 from "@/assets/projects/proj2.png.asset.json";
+import proj3 from "@/assets/projects/proj3.png.asset.json";
+import proj4 from "@/assets/projects/proj4.png.asset.json";
+import proj5 from "@/assets/projects/proj5.png.asset.json";
+import proj8 from "@/assets/projects/proj8.jpg.asset.json";
+import proj10 from "@/assets/projects/proj10.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -10,6 +17,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "A UNO 7 Studio" },
       { property: "og:description", content: "Creamos espacios que evolucionan contigo." },
       { property: "og:url", content: "/" },
+      { property: "og:image", content: proj2.url },
+      { name: "twitter:image", content: proj2.url },
     ],
     links: [{ rel: "canonical", href: "/" }],
   }),
@@ -44,7 +53,7 @@ function Home() {
           </div>
         </div>
         <div className="mx-auto max-w-[1600px] w-full px-6 md:px-12 pb-12">
-          <ImagePlaceholder ratio="aspect-[16/7]" label="Fotografía principal · pendiente" />
+          <ImagePlaceholder ratio="aspect-[16/7]" src={proj2.url} alt="Residencia contemporánea al atardecer" />
         </div>
       </section>
 
@@ -93,19 +102,19 @@ function Home() {
       </Section>
 
       {/* DIFERENCIADOR con imagen full bleed */}
-      <section className="py-32 md:py-48 bg-paper">
+      <section className="py-32 md:py-48 bg-graphite text-background">
         <Section>
           <div className="grid gap-16 lg:grid-cols-12 items-center">
             <div className="lg:col-span-6 order-2 lg:order-1">
-              <ImagePlaceholder ratio="aspect-[4/5]" label="Detalle arquitectónico" />
+              <ImagePlaceholder ratio="aspect-[4/5]" src={proj3.url} alt="Interior con cocina de madera y luz cálida" />
             </div>
             <div className="lg:col-span-5 lg:col-start-8 order-1 lg:order-2">
-              <p className="eyebrow mb-8">03 — Diferenciador</p>
+              <p className="eyebrow mb-8" style={{ color: "#8a7b66" }}>03 — Diferenciador</p>
               <h2 className="font-display text-4xl md:text-6xl leading-[1.02]">
                 No diseñamos casas.<br />
                 <em className="not-italic text-accent">Diseñamos escenarios</em> para la vida.
               </h2>
-              <div className="mt-10 space-y-5 text-muted-foreground text-lg leading-relaxed">
+              <div className="mt-10 space-y-5 text-background/70 text-lg leading-relaxed">
                 <p>Mientras otros estudios entregan planos, nosotros construimos una experiencia completa donde cada decisión responde a un propósito.</p>
                 <p>Nuestro proceso permite visualizar el proyecto antes de construirlo, reducir incertidumbre y asegurar que arquitectura, interiores y ejecución hablen el mismo lenguaje.</p>
               </div>
@@ -181,39 +190,88 @@ function Home() {
               </p>
             </div>
             <div className="lg:col-span-6 lg:col-start-7">
-              <div className="aspect-[4/3] bg-white/5 border border-white/10 relative overflow-hidden">
-                <div className="absolute inset-0 grid place-items-center">
-                  <span className="eyebrow opacity-40">Render · pendiente</span>
-                </div>
-              </div>
+              <ImagePlaceholder ratio="aspect-[4/3]" src={proj1.url} alt="Render fotorrealista al atardecer" />
             </div>
           </div>
         </Section>
       </section>
 
-      {/* PORTAFOLIO TEASER */}
-      <Section className="py-32 md:py-48">
-        <div className="mb-16 grid gap-8 lg:grid-cols-12 items-end">
-          <div className="lg:col-span-7">
-            <p className="eyebrow mb-8">07 — Portafolio</p>
-            <h2 className="font-display text-5xl md:text-7xl">Cada espacio cuenta una historia distinta.</h2>
+      {/* PORTAFOLIO TEASER — nuevo diseño editorial */}
+      <section className="py-32 md:py-48 bg-charcoal text-background">
+        <Section>
+          <div className="mb-20 grid gap-8 lg:grid-cols-12 items-end">
+            <div className="lg:col-span-7">
+              <p className="eyebrow mb-8" style={{ color: "#8a7b66" }}>07 — Portafolio</p>
+              <h2 className="font-display text-5xl md:text-7xl leading-[1.02]">
+                Cada espacio cuenta<br /><em className="not-italic text-accent">una historia distinta.</em>
+              </h2>
+            </div>
+            <p className="lg:col-span-4 lg:col-start-9 text-background/60 text-lg">
+              Desde remodelaciones interiores hasta residencias completamente nuevas, cada proyecto refleja la personalidad de quienes lo habitan.
+            </p>
           </div>
-          <p className="lg:col-span-4 lg:col-start-9 text-muted-foreground text-lg">
-            Desde remodelaciones interiores hasta residencias completamente nuevas, cada proyecto refleja la personalidad de quienes lo habitan.
-          </p>
-        </div>
 
-        <div className="grid gap-6 md:gap-8 md:grid-cols-2">
-          <ImagePlaceholder ratio="aspect-[4/5]" label="Proyecto 01 · pendiente" />
-          <ImagePlaceholder ratio="aspect-[4/5]" className="md:mt-24" label="Proyecto 02 · pendiente" />
-        </div>
+          <div className="grid gap-8 md:grid-cols-12">
+            <Link to="/portafolio" className="group md:col-span-7 block">
+              <figure className="figure-frame aspect-[16/11]">
+                <img src={proj4.url} alt="Residencia principal" loading="lazy" />
+              </figure>
+              <div className="mt-6 flex items-baseline justify-between gap-6">
+                <div className="min-w-0">
+                  <p className="eyebrow mb-2" style={{ color: "#8a7b66" }}>01 · Crafted Dream</p>
+                  <h3 className="font-display text-3xl md:text-4xl truncate">Casa Mirador</h3>
+                </div>
+                <span className="text-[11px] uppercase tracking-[0.24em] text-background/50 shrink-0">San Salvador · 20—</span>
+              </div>
+            </Link>
 
-        <div className="mt-16">
-          <Link to="/portafolio" className="text-[11px] uppercase tracking-[0.24em] border-b border-foreground pb-1">
-            Ver portafolio completo
-          </Link>
-        </div>
-      </Section>
+            <Link to="/portafolio" className="group md:col-span-5 md:mt-24 block">
+              <figure className="figure-frame aspect-[4/5]">
+                <img src={proj5.url} alt="Interior residencial" loading="lazy" />
+              </figure>
+              <div className="mt-6 flex items-baseline justify-between gap-6">
+                <div className="min-w-0">
+                  <p className="eyebrow mb-2" style={{ color: "#8a7b66" }}>02 · Interiorismo</p>
+                  <h3 className="font-display text-3xl md:text-4xl truncate">Proyecto Almendro</h3>
+                </div>
+                <span className="text-[11px] uppercase tracking-[0.24em] text-background/50 shrink-0">20—</span>
+              </div>
+            </Link>
+
+            <Link to="/portafolio" className="group md:col-span-5 md:col-start-2 block">
+              <figure className="figure-frame aspect-[4/5]">
+                <img src={proj8.url} alt="Detalle arquitectónico" loading="lazy" />
+              </figure>
+              <div className="mt-6 flex items-baseline justify-between gap-6">
+                <div className="min-w-0">
+                  <p className="eyebrow mb-2" style={{ color: "#8a7b66" }}>03 · Arquitectura</p>
+                  <h3 className="font-display text-3xl md:text-4xl truncate">Residencia Roble</h3>
+                </div>
+                <span className="text-[11px] uppercase tracking-[0.24em] text-background/50 shrink-0">20—</span>
+              </div>
+            </Link>
+
+            <Link to="/portafolio" className="group md:col-span-6 md:col-start-7 md:-mt-16 block">
+              <figure className="figure-frame aspect-[16/11]">
+                <img src={proj10.url} alt="Espacio interior" loading="lazy" />
+              </figure>
+              <div className="mt-6 flex items-baseline justify-between gap-6">
+                <div className="min-w-0">
+                  <p className="eyebrow mb-2" style={{ color: "#8a7b66" }}>04 · Interiorismo</p>
+                  <h3 className="font-display text-3xl md:text-4xl truncate">Casa Serena</h3>
+                </div>
+                <span className="text-[11px] uppercase tracking-[0.24em] text-background/50 shrink-0">20—</span>
+              </div>
+            </Link>
+          </div>
+
+          <div className="mt-20">
+            <Link to="/portafolio" className="text-[11px] uppercase tracking-[0.24em] border-b border-background pb-1">
+              Ver portafolio completo →
+            </Link>
+          </div>
+        </Section>
+      </section>
 
       {/* CTA */}
       <section className="border-t border-hairline py-32 md:py-48">
