@@ -420,7 +420,8 @@ function Home() {
             <article key={m.name} className={`border-t border-hairline pt-6 ${i === 0 ? "lg:col-span-2" : ""}`}>
               <ImagePlaceholder
                 ratio={i === 0 ? "aspect-[4/5]" : "aspect-[3/4]"}
-                label={`Retrato · ${m.name}`}
+                src={m.img}
+                alt={`Retrato · ${m.name}`}
               />
               <p className="eyebrow text-accent mt-6">{m.title}</p>
               <h3 className="font-display text-2xl md:text-3xl mt-1">{m.name}</h3>
