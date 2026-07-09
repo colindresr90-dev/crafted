@@ -48,79 +48,83 @@ function Portafolio() {
   return (
     <>
       <PageHero
+        bgImage={p4.url}
         eyebrow="Portafolio · 12 proyectos"
         title={<>Cada espacio<br /><em className="not-italic text-accent">cuenta una historia.</em></>}
         intro="Desde remodelaciones interiores hasta residencias completamente nuevas, cada proyecto se documenta como un caso de estudio: historia, problema, solución, ejecución."
       />
 
-      {/* Editorial index strip */}
-      <section className="border-y border-hairline bg-paper/60">
-        <div className="mx-auto max-w-[1600px] px-6 md:px-12 py-5 flex flex-wrap gap-x-8 gap-y-2 text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
-          <span className="text-foreground">Todos</span>
-          <span>Arquitectura</span>
-          <span>Interiorismo</span>
-          <span>Crafted Dream</span>
-          <span className="ml-auto">2021 — 2025</span>
+      {/* Editorial index strip — dark */}
+      <section className="border-y border-background/10 bg-graphite text-background/80">
+        <div className="mx-auto max-w-[1600px] px-6 md:px-12 py-5 flex flex-wrap gap-x-8 gap-y-2 text-[11px] uppercase tracking-[0.24em]">
+          <span className="text-background">Todos</span>
+          <span className="opacity-60">Arquitectura</span>
+          <span className="opacity-60">Interiorismo</span>
+          <span className="opacity-60">Crafted Dream</span>
+          <span className="ml-auto opacity-60">2021 — 2025</span>
         </div>
       </section>
 
-      {/* Editorial grid */}
-      <div className="mx-auto max-w-[1600px] px-6 md:px-12 py-24 md:py-32">
-        <div className="grid gap-x-8 gap-y-20 md:grid-cols-12">
-          {projects.map((p, i) => {
-            const wide = p.size === "wide";
-            const positions = [
-              "md:col-span-7 md:col-start-1",
-              "md:col-span-4 md:col-start-9 md:mt-24",
-              "md:col-span-5 md:col-start-2",
-              "md:col-span-6 md:col-start-7 md:-mt-12",
-              "md:col-span-4 md:col-start-1 md:mt-8",
-              "md:col-span-7 md:col-start-6",
-              "md:col-span-5 md:col-start-1 md:mt-12",
-              "md:col-span-5 md:col-start-7",
-              "md:col-span-4 md:col-start-2",
-              "md:col-span-6 md:col-start-7 md:-mt-8",
-              "md:col-span-4 md:col-start-1 md:mt-16",
-              "md:col-span-7 md:col-start-6",
-            ];
-            return (
-              <article key={p.n} className={`group ${positions[i % positions.length]}`}>
-                <Link to="/portafolio" className="block">
-                  <ImagePlaceholder
-                    ratio={wide ? "aspect-[4/3]" : "aspect-[3/4]"}
-                    src={p.img}
-                    alt={p.t}
-                  />
-                  <div className="mt-6 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4">
-                    <div className="min-w-0">
-                      <p className="eyebrow text-accent mb-2">{p.n} · {p.tag}</p>
-                      <h2 className="font-display text-2xl md:text-3xl truncate">{p.t}</h2>
-                      <p className="text-sm text-muted-foreground mt-1 truncate">{p.loc} — {p.y}</p>
+      {/* Editorial grid — DARK background */}
+      <section className="bg-graphite text-background">
+        <div className="mx-auto max-w-[1600px] px-6 md:px-12 py-24 md:py-32">
+          <div className="grid gap-x-8 gap-y-20 md:grid-cols-12">
+            {projects.map((p, i) => {
+              const wide = p.size === "wide";
+              const positions = [
+                "md:col-span-7 md:col-start-1",
+                "md:col-span-4 md:col-start-9 md:mt-24",
+                "md:col-span-5 md:col-start-2",
+                "md:col-span-6 md:col-start-7 md:-mt-12",
+                "md:col-span-4 md:col-start-1 md:mt-8",
+                "md:col-span-7 md:col-start-6",
+                "md:col-span-5 md:col-start-1 md:mt-12",
+                "md:col-span-5 md:col-start-7",
+                "md:col-span-4 md:col-start-2",
+                "md:col-span-6 md:col-start-7 md:-mt-8",
+                "md:col-span-4 md:col-start-1 md:mt-16",
+                "md:col-span-7 md:col-start-6",
+              ];
+              return (
+                <article key={p.n} className={`group ${positions[i % positions.length]}`}>
+                  <Link to="/portafolio" className="block">
+                    <ImagePlaceholder
+                      ratio={wide ? "aspect-[4/3]" : "aspect-[3/4]"}
+                      src={p.img}
+                      alt={p.t}
+                    />
+                    <div className="mt-6 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4">
+                      <div className="min-w-0">
+                        <p className="eyebrow mb-2" style={{ color: "#c4b59a" }}>{p.n} · {p.tag}</p>
+                        <h2 className="font-display text-2xl md:text-3xl truncate text-background">{p.t}</h2>
+                        <p className="text-sm text-background/55 mt-1 truncate">{p.loc} — {p.y}</p>
+                      </div>
+                      <span className="text-[11px] uppercase tracking-[0.24em] shrink-0 text-background/50 group-hover:text-background transition-colors">Ver caso →</span>
                     </div>
-                    <span className="text-[11px] uppercase tracking-[0.24em] shrink-0 opacity-60 group-hover:opacity-100 transition-opacity">Ver caso →</span>
-                  </div>
-                </Link>
-              </article>
-            );
-          })}
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      </section>
 
-      <section className="py-32 md:py-40 bg-graphite text-background">
+      {/* Anatomía — now on LIGHT background */}
+      <section className="py-32 md:py-40 bg-paper">
         <Section>
           <div className="grid gap-16 lg:grid-cols-12">
-            <p className="eyebrow lg:col-span-3" style={{ color: "#8a7b66" }}>Anatomía de un caso</p>
-            <div className="lg:col-span-8 space-y-6 text-lg leading-relaxed text-background/70">
-              <p className="text-background font-display text-3xl md:text-4xl leading-[1.1]">Cada proyecto se cuenta con la misma estructura editorial.</p>
+            <p className="eyebrow lg:col-span-3 text-accent">Anatomía de un caso</p>
+            <div className="lg:col-span-8 space-y-6 text-lg leading-relaxed text-muted-foreground">
+              <p className="text-foreground font-display text-3xl md:text-4xl leading-[1.1]">Cada proyecto se cuenta con la misma estructura editorial.</p>
               <ul className="grid gap-3 md:grid-cols-2 pt-4">
                 {["Historia", "Problema", "Solución", "Galería", "Planos", "Renders", "Antes y después", "Resultado"].map((x) => (
-                  <li key={x} className="border-t border-background/15 pt-3 flex items-baseline gap-3">
-                    <span className="text-accent font-display italic">·</span> <span className="text-background">{x}</span>
+                  <li key={x} className="border-t border-hairline pt-3 flex items-baseline gap-3">
+                    <span className="text-accent font-display italic">·</span> <span className="text-foreground">{x}</span>
                   </li>
                 ))}
               </ul>
               <div className="pt-6">
-                <Link to="/contacto" className="text-[11px] uppercase tracking-[0.24em] border-b border-background pb-1">
+                <Link to="/contacto" className="text-[11px] uppercase tracking-[0.24em] border-b border-foreground pb-1">
                   Iniciar un proyecto →
                 </Link>
               </div>
