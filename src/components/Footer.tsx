@@ -3,7 +3,7 @@ import logo from "@/assets/logo-auno7.png.asset.json";
 
 export function Footer() {
   return (
-    <footer className="mt-32 bg-ink text-background/85">
+    <footer className="bg-ink text-background/85">
       <div className="mx-auto max-w-[1600px] px-6 md:px-12 py-16 md:py-20">
         <div className="grid gap-12 md:grid-cols-12 md:items-start">
           {/* Brand block */}
