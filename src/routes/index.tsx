@@ -474,46 +474,48 @@ function Home() {
         </Section>
       </section>
 
-      {/* SIGNATURE ADDS */}
-      <Section className="py-32 md:py-48">
-        <div className="mb-16 grid gap-8 lg:grid-cols-12 items-end">
-          <p className="eyebrow lg:col-span-3">11 — Signature Adds</p>
-          <h2 className="lg:col-span-9 font-display text-4xl md:text-6xl leading-[1.02]">
-            Extras a la medida.
-          </h2>
-        </div>
-        <div className="grid gap-px bg-hairline sm:grid-cols-2 lg:grid-cols-5 border border-hairline">
-          {[
-            { t: "Arch Viz", d: "Visualización arquitectónica adicional o extendida." },
-            { t: "Signature Branding", d: "Identidad visual y sensorial de la vivienda." },
-            { t: "Personal Shopper", d: "Curaduría y compra directa de mobiliario y piezas." },
-            { t: "Post Styling", d: "Puesta en escena final del espacio construido." },
-            { t: "Design Consulting", d: "Consultoría independiente de diseño y espacialidad." },
-          ].map((s) => (
-            <div key={s.t} className="bg-background p-8">
-              <h3 className="font-display text-2xl mb-3">{s.t}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{s.d}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
+      {/* SIGNATURE ADDS — dark background (swapped) */}
+      <section className="py-32 md:py-48 bg-ink text-background">
+        <Section>
+          <div className="mb-16 grid gap-8 lg:grid-cols-12 items-end">
+            <p className="eyebrow lg:col-span-3" style={{ color: "#c4b59a" }}>11 — Signature Adds</p>
+            <h2 className="lg:col-span-9 font-display text-4xl md:text-6xl leading-[1.02]">
+              Extras a la medida.
+            </h2>
+          </div>
+          <div className="grid gap-px bg-background/10 sm:grid-cols-2 lg:grid-cols-5 border border-background/10">
+            {[
+              { t: "Arch Viz", d: "Visualización arquitectónica adicional o extendida." },
+              { t: "Signature Branding", d: "Identidad visual y sensorial de la vivienda." },
+              { t: "Personal Shopper", d: "Curaduría y compra directa de mobiliario y piezas." },
+              { t: "Post Styling", d: "Puesta en escena final del espacio construido." },
+              { t: "Design Consulting", d: "Consultoría independiente de diseño y espacialidad." },
+            ].map((s) => (
+              <div key={s.t} className="bg-ink p-8">
+                <h3 className="font-display text-2xl mb-3">{s.t}</h3>
+                <p className="text-sm text-background/60 leading-relaxed">{s.d}</p>
+              </div>
+            ))}
+          </div>
+        </Section>
+      </section>
 
-      {/* CTA */}
-      <section className="border-t border-hairline py-32 md:py-48 bg-ink text-background">
+      {/* CTA — light background (swapped) */}
+      <section className="border-t border-hairline py-32 md:py-48 bg-paper">
         <Section>
           <div className="max-w-4xl">
-            <p className="eyebrow mb-8" style={{ color: "#c4b59a" }}>¿Empezamos?</p>
+            <p className="eyebrow mb-8 text-accent">¿Empezamos?</p>
             <h2 className="font-display text-5xl md:text-7xl leading-[1.02]">
               Tu proyecto merece algo más que un plano.
             </h2>
-            <p className="mt-10 text-lg md:text-xl text-background/70 max-w-2xl leading-relaxed">
+            <p className="mt-10 text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
               Agenda una reunión con nuestro equipo y descubre cómo podemos transformar la manera en que vivirás tu espacio.
             </p>
             <div className="mt-12 flex flex-wrap items-center gap-8">
-              <Link to="/contacto" className="text-[11px] uppercase tracking-[0.24em] border-b border-background pb-1">
+              <Link to="/contacto" className="text-[11px] uppercase tracking-[0.24em] border-b border-foreground pb-1">
                 Agendar una asesoría
               </Link>
-              <a href="tel:+50376967100" className="text-[11px] uppercase tracking-[0.24em] text-background/70 hover:text-background border-b border-transparent hover:border-background pb-1 transition-colors">
+              <a href="tel:+50376967100" className="text-[11px] uppercase tracking-[0.24em] text-muted-foreground hover:text-foreground border-b border-transparent hover:border-foreground pb-1 transition-colors">
                 +503 7696 7100
               </a>
             </div>
