@@ -115,10 +115,20 @@ function Contacto() {
         </div>
       </Section>
 
-      <section className="border-t border-hairline">
-        <div className="aspect-[16/6] w-full image-placeholder relative">
-          <div className="absolute inset-0 grid place-items-center">
-            <span className="eyebrow text-muted-foreground">Mapa · integración pendiente</span>
+      <section className="relative overflow-hidden bg-ink text-background">
+        <div className="absolute inset-0">
+          <img src={contactBg.url} alt="" className="w-full h-full object-cover opacity-40" />
+          <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/60 to-ink" />
+        </div>
+        <div className="relative mx-auto max-w-[1600px] px-6 md:px-12 py-28 md:py-40">
+          <div className="max-w-3xl">
+            <p className="eyebrow mb-8" style={{ color: "#c4b59a" }}>Estudio · San Salvador</p>
+            <p className="font-display text-4xl md:text-6xl leading-[1.05]">
+              Diseñamos desde El Salvador para clientes dentro y fuera del país.
+            </p>
+            <p className="mt-8 text-lg text-background/70 max-w-xl leading-relaxed">
+              Nuestro proceso opera de forma remota en etapas de diseño y coordina visitas puntuales cuando el proyecto lo requiere.
+            </p>
           </div>
         </div>
       </section>
