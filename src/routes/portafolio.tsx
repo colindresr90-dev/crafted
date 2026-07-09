@@ -106,26 +106,28 @@ function Portafolio() {
         </div>
       </div>
 
-      <Section className="py-32 md:py-40 border-t border-hairline bg-graphite text-background -mx-6 md:-mx-12 px-12 md:px-24 rounded-none">
-        <div className="grid gap-16 lg:grid-cols-12">
-          <p className="eyebrow lg:col-span-3" style={{ color: "#8a7b66" }}>Anatomía de un caso</p>
-          <div className="lg:col-span-8 space-y-6 text-lg leading-relaxed text-background/70">
-            <p className="text-background font-display text-3xl md:text-4xl leading-[1.1]">Cada proyecto se cuenta con la misma estructura editorial.</p>
-            <ul className="grid gap-3 md:grid-cols-2 pt-4">
-              {["Historia", "Problema", "Solución", "Galería", "Planos", "Renders", "Antes y después", "Resultado"].map((x) => (
-                <li key={x} className="border-t border-background/15 pt-3 flex items-baseline gap-3">
-                  <span className="text-accent font-display italic">·</span> <span className="text-background">{x}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="pt-6">
-              <Link to="/contacto" className="text-[11px] uppercase tracking-[0.24em] border-b border-background pb-1">
-                Iniciar un proyecto →
-              </Link>
+      <section className="py-32 md:py-40 bg-graphite text-background">
+        <Section>
+          <div className="grid gap-16 lg:grid-cols-12">
+            <p className="eyebrow lg:col-span-3" style={{ color: "#8a7b66" }}>Anatomía de un caso</p>
+            <div className="lg:col-span-8 space-y-6 text-lg leading-relaxed text-background/70">
+              <p className="text-background font-display text-3xl md:text-4xl leading-[1.1]">Cada proyecto se cuenta con la misma estructura editorial.</p>
+              <ul className="grid gap-3 md:grid-cols-2 pt-4">
+                {["Historia", "Problema", "Solución", "Galería", "Planos", "Renders", "Antes y después", "Resultado"].map((x) => (
+                  <li key={x} className="border-t border-background/15 pt-3 flex items-baseline gap-3">
+                    <span className="text-accent font-display italic">·</span> <span className="text-background">{x}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="pt-6">
+                <Link to="/contacto" className="text-[11px] uppercase tracking-[0.24em] border-b border-background pb-1">
+                  Iniciar un proyecto →
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
-      </Section>
+        </Section>
+      </section>
     </>
   );
 }
