@@ -1,16 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageHero, Section } from "@/components/primitives";
+import faqBg from "@/assets/projects/proj6.png.asset.json";
 
 const faqs = [
   { q: "¿En qué tipo de proyectos se especializa A UNO 7?", a: "Arquitectura residencial, interiorismo y visualización arquitectónica. Trabajamos remodelaciones, viviendas nuevas y proyectos integrales bajo un mismo lenguaje de diseño." },
   { q: "¿Cuánto tiempo toma un proyecto?", a: "Depende del alcance. Un interiorismo Essentials puede tomar entre 6 y 12 semanas de diseño; un Living completo, entre 3 y 6 meses de diseño más el tiempo de ejecución. Definimos cronograma en la etapa de Onboarding." },
   { q: "¿Trabajan en obra o solo entregan planos?", a: "Ambas modalidades. En Crafted Dream acompañamos la ejecución con aliados estratégicos. En Living entregamos documentación técnica lista para construir con tu equipo." },
-  { q: "¿Cómo funcionan los honorarios?", a: "Cotizamos por proyecto en función del alcance, el área y el nivel de acompañamiento. Compartimos una propuesta clara después de la conversación de Onboarding." },
+  { q: "¿Cómo funcionan los honorarios?", a: "Cotizamos por proyecto en función del alcance, el área y el nivel de acompañamiento. Ofrecemos dos formas de pago: 100% con 5% de descuento, o 50% de anticipo + 30% según avance + 20% contra entrega. Compartimos una propuesta clara después de la conversación de Onboarding." },
+  { q: "¿Cuántas rondas de ajustes están incluidas?", a: "Hasta 3 rondas de ajustes en la etapa de diseño. Ajustes adicionales se cotizan por separado y se acuerdan previamente contigo." },
   { q: "¿Es necesario tener el terreno o el inmueble antes de contactarlos?", a: "No siempre. Podemos acompañarte desde la búsqueda del sitio si lo requieres, especialmente en Crafted Dream." },
-  { q: "¿Los renders son fotorrealistas?", a: "Sí. Trabajamos con estándares de visualización arquitectónica premium para reducir la incertidumbre antes de construir." },
+  { q: "¿Los renders son fotorrealistas?", a: "Sí. Trabajamos con estándares de visualización arquitectónica premium para reducir la incertidumbre antes de construir. Verás tu hogar antes de construirlo." },
   { q: "¿Atienden proyectos fuera de la ciudad o del país?", a: "Sí. El proceso está diseñado para operar de forma remota en etapas de diseño y coordinar visitas puntuales cuando es necesario." },
   { q: "¿Puedo contratar solo interiorismo aunque la casa ya esté construida?", a: "Sí. Ese es exactamente el escenario del servicio Essentials." },
+  { q: "¿Cuál es el horario de atención?", a: "De lunes a viernes, de 8:30 am a 6:30 pm. La comunicación es a través de llamadas, correos y WhatsApp; las revisiones pueden ser presenciales o virtuales." },
 ];
 
 export const Route = createFileRoute("/faq")({
@@ -44,12 +47,13 @@ function Faq() {
   return (
     <>
       <PageHero
-        eyebrow="FAQ"
+        bgImage={faqBg.url}
+        eyebrow="FAQ · Antes de conversar"
         title={<>Preguntas antes<br /><em className="not-italic text-accent">de la conversación.</em></>}
         intro="Resolvemos aquí las dudas más comunes para que tu primera reunión con nosotros sea sobre lo que realmente importa: tu proyecto."
       />
 
-      <Section className="pb-32 md:pb-40">
+      <Section className="pt-24 md:pt-32 pb-32 md:pb-40">
         <div className="border-t border-hairline">
           {faqs.map((f, i) => {
             const isOpen = open === i;
