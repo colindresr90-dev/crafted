@@ -12,6 +12,13 @@ import proj8 from "@/assets/projects/proj8.jpg.asset.json";
 import proj10 from "@/assets/projects/proj10.jpg.asset.json";
 import proj11 from "@/assets/projects/proj11.jpg.asset.json";
 import proj12 from "@/assets/projects/proj12.jpg.asset.json";
+import tJavier from "@/assets/team/JAVIER_ARGUETA.png.asset.json";
+import tFanny from "@/assets/team/FANNY_DEL_CID.png.asset.json";
+import tValeria from "@/assets/team/VALERIA_GUERRERO.png.asset.json";
+import tKarla from "@/assets/team/KARLA_CIERRA.png.asset.json";
+import tNatalia from "@/assets/team/NATALIA_ESCOBAR.png.asset.json";
+import tYeison from "@/assets/team/YEISON_MEJIA.png.asset.json";
+import tRodrigo from "@/assets/team/RODRIGO_ARGUETA.png.asset.json";
 
 export const Route = createFileRoute("/")({
   component: Home,
